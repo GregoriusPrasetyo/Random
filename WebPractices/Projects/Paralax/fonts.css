@@ -1,0 +1,47 @@
+@font-face {
+    font-family: 'LibreBodoni';
+    src: url('fonts/libre-bodoni-2-cdnfonts/LibreBodoni[wght].ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'LibreBodoniItalic';
+    src: url('fonts/libre-bodoni-2-cdnfonts/LibreBodoni-Italic[wght].ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: italic;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Raqillas';
+    src: url('fonts/raqillas-cdnfonts/Raqillas-GOGdy.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Quethy';
+    src: url('fonts/quethy-cdnfonts/Quethy-vm1YO.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Longsile';
+    src: url('fonts/Longsile/Longsile.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Vazirmatn';
+    src: url('fonts/vazirmatn-cdnfonts/Vazirmatn[wght].ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}

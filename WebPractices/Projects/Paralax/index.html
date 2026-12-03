@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Somewhere in Jkt — Parallax, Puisi, Foto & Lanskap Suara</title>
+    <meta name="description" content="Situs paralaks interaktif yang memadukan puisi sudut kota Jakarta, galeri potret bernuansa senja, dan pemutar audio ambien yang menenangkan.">
+    
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="fonts.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-poem-lang="id">
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress-bar"></div>
+
+    <!-- Parallax Background Layer (Moves strictly when scrolling) -->
+    <div id="site-parallax-bg" class="site-parallax-bg"></div>
+
+    <!-- Background Vignette Overlay -->
+    <div class="site-bg-overlay"></div>
+
+    <!-- Parallax Light Dust Particle Canvas (Moves strictly when scrolling) -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Fixed Header Navigation -->
+    <header class="site-nav">
+        <a href="#hero" class="brand-logo">
+            <span class="brand-title">Somewhere in Jkt</span>
+            <span class="brand-sub">Jakarta Selatan Dikit</span>
+        </a>
+
+        <nav>
+            <ul class="nav-links">
+                <li><a href="#hero" class="nav-link">Beranda</a></li>
+                <li><a href="#poem" class="nav-link">Puisi</a></li>
+                <li><a href="#photos" class="nav-link">Potret</a></li>
+                <li><a href="#soundscape" class="nav-link">Lanskap Suara</a></li>
+                <li><a href="#epilogue" class="nav-link">Catatan</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="header-audio-btn" class="audio-header-pill" title="Putar / Jeda Lanskap Suara">
+                <span class="mini-equalizer">
+                    <span></span><span></span><span></span>
+                </span>
+                <span class="audio-pill-text">Suara Ambien</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Parallax Background Typography Accents -->
+    <div class="parallax-accent-word" style="top: 18%; left: 4%;" data-parallax data-speed="-0.15">SENJA</div>
+    <div class="parallax-accent-word" style="top: 85%; right: 6%;" data-parallax data-speed="0.2">GERIMIS</div>
+    <div class="parallax-accent-word" style="top: 155%; left: 8%;" data-parallax data-speed="-0.18">ASPAL BASAH</div>
+    <div class="parallax-accent-word" style="top: 240%; right: 5%;" data-parallax data-speed="0.22">MEMORI</div>
+    <div class="parallax-accent-word" style="top: 310%; left: 6%;" data-parallax data-speed="-0.12">HEMBUSAN</div>
+
+    <!-- MAIN CONTENT -->
+    <main>
+        <!-- ==========================================================================
+             HERO SECTION (MULTI-LAYER PARALLAX)
+             ========================================================================== -->
+        <section id="hero" class="hero-section">
+            <div class="hero-bg-layer"></div>
+            <div class="hero-gradient-overlay"></div>
+            <div class="hero-watermark" data-parallax data-speed="0.08">JAKARTA</div>
+
+            <div class="hero-content">
+               
+                <h1 class="hero-title" data-parallax data-speed="-0.1">Jakarta</h1>
+                <h2 class="hero-subtitle" data-parallax data-speed="0.06">Selatan Dikit</h2>
+
+                <p class="hero-desc" data-parallax data-speed="0.12">
+                    Menyusuri ruas aspal basah, lampu-lampu kedai kopi yang temaram, deru kereta layang, dan percakapan lirih yang tertinggal di balik senja ibu kota.
+                </p>
+
+                <div class="hero-actions" data-parallax data-speed="0.16">
+                    <button id="hero-play-sound-btn" class="btn-primary">
+                        🎧 Putar Suara Senja
+                    </button>
+                    <a href="#poem" class="btn-secondary">
+                        📖 Baca Antologi Puisi
+                    </a>
+                </div>
+
+                <div class="hero-meta-badge" data-parallax data-speed="0.2">
+                    <span>6.2615° S, 106.8106° E</span>
+                    <span class="dot"></span>
+                    <span>Blok M • Panglima Polim • Cipete</span>
+                </div>
+            </div>
+
+            
+        </section>
+
+        <!-- ==========================================================================
+             POEM SECTION (ANTOLOGI SUDUT KOTA)
+             ========================================================================== -->
+        <section id="poem" class="content-section">
+            <div class="section-header">
+                <span class="section-kicker">Antologi Kata & Rasa</span>
+                <h2 class="section-title">Bait di Ujung Aspal</h2>
+                <p class="section-desc">
+                    Sentuh atau klik baris puisi untuk mendengarkan denting nada dan memfokuskan bait. Ganti bahasa sesuai kenyamanan Anda.
+                </p>
+
+                <div class="poem-controls">
+                    <div class="lang-switch-group">
+                        <button id="lang-id-btn" class="lang-btn active">Indonesia</button>
+                        <button id="lang-en-btn" class="lang-btn">English</button>
+                    </div>
+
+                    <button id="open-add-stanza-btn" class="btn-secondary" style="padding: 6px 16px; font-size: 0.85rem;">
+                        ✍️ Tulis Bait Anda
+                    </button>
+                </div>
+            </div>
+
+            <div id="poem-stanzas-container" class="poem-stanzas-container">
+                <!-- Stanza 1 -->
+                <article class="poem-card tilt-card" data-parallax data-speed="-0.08">
+                    <div class="card-glow"></div>
+                    <div class="stanza-header">
+                        <span class="stanza-number">01</span>
+                        <span class="stanza-location">Blok M • 17:45 WIB</span>
+                    </div>
+                    <h3 class="stanza-title" data-lang-id="Senja di Atas Terminal" data-lang-en="Dusk Over the Terminal">Senja di Atas Terminal</h3>
+                    <div class="stanza-verses">
+                        <p class="verse-line" data-lang-id="Matahari menyelinap di antara beton dan jaring kabel melintang," data-lang-en="The sun slips through concrete and tangled overhead wires,">Matahari menyelinap di antara beton dan jaring kabel melintang,</p>
+                        <p class="verse-line" data-lang-id="menitipkan warna tembaga di jendela bus yang merayap perlahan." data-lang-en="leaving streaks of copper upon windows of creeping buses.">menitipkan warna tembaga di jendela bus yang merayap perlahan.</p>
+                        <p class="verse-line" data-lang-id="Di sini waktu seakan berhenti sejenak," data-lang-en="Here, time suspends its relentless pace for a breath,">Di sini waktu seakan berhenti sejenak,</p>
+                        <p class="verse-line" data-lang-id="menunggu siapa yang lebih dulu melepaskan lelah." data-lang-en="waiting to see who surrenders their weariness first.">menunggu siapa yang lebih dulu melepaskan lelah.</p>
+                    </div>
+                </article>
+
+                <!-- Stanza 2 -->
+                <article class="poem-card tilt-card" data-parallax data-speed="0.1">
+                    <div class="card-glow"></div>
+                    <div class="stanza-header">
+                        <span class="stanza-number">02</span>
+                        <span class="stanza-location">Panglima Polim • 19:10 WIB</span>
+                    </div>
+                    <h3 class="stanza-title" data-lang-id="Gerimis & Kedai Kopi" data-lang-en="Drizzle & The Corner Café">Gerimis & Kedai Kopi</h3>
+                    <div class="stanza-verses">
+                        <p class="verse-line" data-lang-id="Aspal basah memantulkan pendar neon kedai kopi," data-lang-en="Wet asphalt reflects the warm neon glow of roadside shops,">Aspal basah memantulkan pendar neon kedai kopi,</p>
+                        <p class="verse-line" data-lang-id="aroma sangrai biji berbaur dengan uap tanah yang hangat." data-lang-en="roasted coffee notes mingling with the steaming earthy soil.">aroma sangrai biji berbaur dengan uap tanah yang hangat.</p>
+                        <p class="verse-line" data-lang-id="Cangkir keramik itu mungkin sudah mendingin," data-lang-en="The ceramic mug has perhaps surrendered its warmth,">Cangkir keramik itu mungkin sudah mendingin,</p>
+                        <p class="verse-line" data-lang-id="namun namamu masih membekas di ujung bibir cangkir." data-lang-en="yet your whispered name still lingers on its rim.">namun namamu masih membekas di ujung bibir cangkir.</p>
+                    </div>
+                </article>
+
+                <!-- Stanza 3 -->
+                <article class="poem-card tilt-card" data-parallax data-speed="-0.05">
+                    <div class="card-glow"></div>
+                    <div class="stanza-header">
+                        <span class="stanza-number">03</span>
+                        <span class="stanza-location">Jalur MRT Layang • 21:00 WIB</span>
+                    </div>
+                    <h3 class="stanza-title" data-lang-id="Kereta Menembus Malam" data-lang-en="Night Train Gliding South">Kereta Menembus Malam</h3>
+                    <div class="stanza-verses">
+                        <p class="verse-line" data-lang-id="Gerbong meluncur di atas rel layang," data-lang-en="The silver train glides along the elevated track,">Gerbong meluncur di atas rel layang,</p>
+                        <p class="verse-line" data-lang-id="membelah gulita Jakarta bagai anak panah cahaya." data-lang-en="cleaving Jakarta's dark skyline like an arrow of light.">membelah gulita Jakarta bagai anak panah cahaya.</p>
+                        <p class="verse-line" data-lang-id="Setiap jendela membawa sepotong cerita," data-lang-en="Every square window cradles a fragment of memory,">Setiap jendela membawa sepotong cerita,</p>
+                        <p class="verse-line" data-lang-id="tentang mereka yang pulang, atau yang memilih tak pulang." data-lang-en="of those heading home, and those who choose the quiet night.">tentang mereka yang pulang, atau yang memilih tak pulang.</p>
+                    </div>
+                </article>
+
+                <!-- Stanza 4 -->
+                <article class="poem-card tilt-card" data-parallax data-speed="0.14">
+                    <div class="card-glow"></div>
+                    <div class="stanza-header">
+                        <span class="stanza-number">04</span>
+                        <span class="stanza-location">Antasari • 22:30 WIB</span>
+                    </div>
+                    <h3 class="stanza-title" data-lang-id="Jeda di Antara Riuh" data-lang-en="The Pause Between the Noise">Jeda di Antara Riuh</h3>
+                    <div class="stanza-verses">
+                        <p class="verse-line" data-lang-id="Bukan tentang titik koordinat di atas peta," data-lang-en="It is never merely a coordinate drawn upon a map,">Bukan tentang titik koordinat di atas peta,</p>
+                        <p class="verse-line" data-lang-id="melainkan ruang jeda di antara riuh dan sunyi." data-lang-en="but that sacred pause between the roar and stillness.">melainkan ruang jeda di antara riuh dan sunyi.</p>
+                        <p class="verse-line" data-lang-id="Jika kota ini terlalu bising untuk didengarkan," data-lang-en="If this endless city feels too harsh to be heard,">Jika kota ini terlalu bising untuk didengarkan,</p>
+                        <p class="verse-line" data-lang-id="duduklah di sini; biar petikan nada dan rintik yang bicara." data-lang-en="sit with me right here; let the rain and chords speak.">duduklah di sini; biar petikan nada dan rintik yang bicara.</p>
+                    </div>
+                </article>
+                <!-- Stanza 5 -->
+                <article class="poem-card tilt-card" data-parallax data-speed="0.14">
+                    <div class="card-glow"></div>
+                    <div class="stanza-header">
+                        <span class="stanza-number">05</span>
+                        <span class="stanza-location">Kemang • 23:09 WIB</span>
+                    </div>
+                    <h3 class="stanza-title" data-lang-id="Lampu Merah" data-lang-en="The Red Light">Lampu Merah</h3>
+                    <div class="stanza-verses">
+                        <p class="verse-line" data-lang-id="Bukan tentang titik koordinat di atas peta," data-lang-en="It is never merely a coordinate drawn upon a map,">Tapi ku berada di lampu merah,</p>
+                        <p class="verse-line" data-lang-id="melainkan ruang jeda di antara riuh dan sunyi." data-lang-en="but that sacred pause between the roar and stillness.">Kuharap kau sabar untuk menunggu aku di sana.</p>
+                        <p class="verse-line" data-lang-id="Jika kota ini terlalu bising untuk didengarkan," data-lang-en="If this endless city feels too harsh to be heard,">Walau ku berada di lampu merah,</p>
+                        <p class="verse-line" data-lang-id="duduklah di sini; biar petikan nada dan rintik yang bicara." data-lang-en="sit with me right here; let the rain and chords speak.">Kuyakin semua ini hanyalah hambatan sementara.</p>
+                    </div>
+                </article>
+                <!-- Stanza 6 -->
+                <article class="poem-card tilt-card" data-parallax data-speed="0.14">
+                    <div class="card-glow"></div>
+                    <div class="stanza-header">
+                        <span class="stanza-number">06</span>
+                        <span class="stanza-location">Pejaten Barat • 00:45 WIB</span>
+                    </div>
+                    <h3 class="stanza-title" data-lang-id="Pulang" data-lang-en="Home">Pulang</h3>
+                    <div class="stanza-verses">
+                        <p class="verse-line" data-lang-id="Bukan tentang titik koordinat di atas peta," data-lang-en="It is never merely a coordinate drawn upon a map,">Dan lalu... rasa itu tak mungkin lagi kini.</p>
+                        <p class="verse-line" data-lang-id="melainkan ruang jeda di antara riuh dan sunyi." data-lang-en="but that sacred pause between the roar and stillness.">Tersimpan di hati, bawa aku pulang, rindu! Bersamamu!.</p>
+                        <p class="verse-line" data-lang-id="Jika kota ini terlalu bising untuk didengarkan," data-lang-en="If this endless city feels too harsh to be heard,">Dan lalu... air mataku tak mungkin lagi kini.</p>
+                        <p class="verse-line" data-lang-id="duduklah di sini; biar petikan nada dan rintik yang bicara." data-lang-en="sit with me right here; let the rain and chords speak.">Bicara tentang rasa, bawa aku pulang, rindu! Segera!</p>
+                         <p class="verse-line" data-lang-id="duduklah di sini; biar petikan nada dan rintik yang bicara." data-lang-en="sit with me right here; let the rain and chords speak.">Jelajahi waktu.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             PHOTOS SECTION (POTRET & SUDUT KOTA)
+             ========================================================================== -->
+        <section id="photos" class="content-section">
+            <div class="section-header">
+                <span class="section-kicker">Koleksi Visual Parallax</span>
+                <h2 class="section-title">Potret Sudut Jakarta</h2>
+                <p class="section-desc">
+                    Bidikan lensa yang membekukan senja dan nuansa metropolitan. Klik foto untuk melihat dalam resolusi penuh.
+                </p>
+            </div>
+
+            <div id="gallery-grid" class="gallery-grid">
+                <!-- Card 1 -->
+                <div class="gallery-card tilt-card" data-parallax data-speed="-0.07">
+                    <div class="card-glow"></div>
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1544620347-c4fd4a3d5957?auto=format&fit=crop&w=800&q=80" 
+                             data-fallback="images/photo_senja.png"
+                             onerror="this.onerror=null; this.src='images/photo_senja.png';" 
+                             alt="Senja Menguning di Atas Flyover" loading="lazy">
+                    </div>
+                    <div class="photo-card-info">
+                        <h4 class="photo-card-title">Senja Menguning di Atas Flyover</h4>
+                        <p class="photo-card-caption">Horizon emas Blok M • 17:42 WIB</p>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="gallery-card tilt-card" data-parallax data-speed="0.12">
+                    <div class="card-glow"></div>
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" 
+                             data-fallback="images/photo_city.png"
+                             onerror="this.onerror=null; this.src='images/photo_city.png';" 
+                             alt="Gedung & Pendar Pertama" loading="lazy">
+                    </div>
+                    <div class="photo-card-info">
+                        <h4 class="photo-card-title">Gedung & Pendar Pertama</h4>
+                        <p class="photo-card-caption">Siluet gedung pencakar langit • 18:15 WIB</p>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="gallery-card tilt-card" data-parallax data-speed="-0.04">
+                    <div class="card-glow"></div>
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=800&q=80" 
+                             data-fallback="images/photo_lights.png"
+                             onerror="this.onerror=null; this.src='images/photo_lights.png';" 
+                             alt="Kedai Kopi & Pendar Hangat" loading="lazy">
+                    </div>
+                    <div class="photo-card-info">
+                        <h4 class="photo-card-title">Kedai Kopi & Pendar Hangat</h4>
+                        <p class="photo-card-caption">Panglima Polim • 19:30 WIB</p>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="gallery-card tilt-card" data-parallax data-speed="0.16">
+                    <div class="card-glow"></div>
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1515694346937-94d85e41e6f0?auto=format&fit=crop&w=800&q=80" 
+                             data-fallback="images/photo_corner.png"
+                             onerror="this.onerror=null; this.src='images/photo_corner.png';" 
+                             alt="Tekstur & Jejak Hujan" loading="lazy">
+                    </div>
+                    <div class="photo-card-info">
+                        <h4 class="photo-card-title">Tekstur & Jejak Hujan</h4>
+                        <p class="photo-card-caption">Cipete Raya • 20:10 WIB</p>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="gallery-card tilt-card" data-parallax data-speed="-0.09">
+                    <div class="card-glow"></div>
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80" 
+                             data-fallback="images/photo_mrt.png"
+                             onerror="this.onerror=null; this.src='images/photo_mrt.png';" 
+                             alt="Jalur Layang & Garis Horizon" loading="lazy">
+                    </div>
+                    <div class="photo-card-info">
+                        <h4 class="photo-card-title">Jalur Layang & Garis Horizon</h4>
+                        <p class="photo-card-caption">Lintasan MRT Senayan - Blok M</p>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="gallery-card tilt-card" data-parallax data-speed="0.13">
+                    <div class="card-glow"></div>
+                    <div class="photo-frame">
+                        <img src="https://images.unsplash.com/photo-1514565131-fce0801e5785?auto=format&fit=crop&w=800&q=80" 
+                             data-fallback="images/photo_rain.png"
+                             onerror="this.onerror=null; this.src='images/photo_rain.png';" 
+                             alt="Kilau Aspal Basah" loading="lazy">
+                    </div>
+                    <div class="photo-card-info">
+                        <h4 class="photo-card-title">Kilau Aspal Basah</h4>
+                        <p class="photo-card-caption">Senopati Malam Hari • 21:40 WIB</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="gallery-actions-bar">
+                <input type="file" id="user-photo-input" accept="image/*" multiple style="display: none;">
+                <button id="upload-photo-btn" class="btn-secondary">
+                    📷 Tambah / Unggah Foto Anda
+                </button>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             SOUNDSCAPE SANCTUARY (AUDIO INTERAKTIF & VISUALIZER)
+             ========================================================================== -->
+        <section id="soundscape" class="content-section soundscape-sanctuary">
+            <div class="soundscape-container">
+                <span class="section-kicker">Ruang Hening & Audio</span>
+                <h2 class="section-title">Lanskap Suara Jakarta</h2>
+                <p class="section-desc" style="max-width: 600px; margin: 0 auto 2rem auto;">
+                    Dengarkan gelombang suara lo-fi yang disintesis secara langsung atau putar rekaman tape ambien untuk menemani membaca puisi.
+                </p>
+
+                <!-- Audio Wave Visualizer Canvas -->
+                <div class="visualizer-canvas-container">
+                    <canvas id="section-visualizer-canvas" width="500" height="160"></canvas>
+                </div>
+
+                <!-- Preset Soundscape Selector -->
+                <div class="audio-preset-grid">
+                    <div class="audio-preset-card active" onclick="selectAudioPreset('recorded', this)">
+                        <span class="audio-preset-icon">🌇</span>
+                        <div class="audio-preset-title">Jakarta Twilight</div>
+                        <div class="audio-preset-desc">Rekaman Lo-Fi Rhodes + Vinyl Crackle</div>
+                    </div>
+
+                    <div class="audio-preset-card" onclick="selectAudioPreset('generative-chords', this)">
+                        <span class="audio-preset-icon">🎹</span>
+                        <div class="audio-preset-title">Neo-Soul Synth</div>
+                        <div class="audio-preset-desc">Sintesis Web Audio 432Hz Akor Hangat</div>
+                    </div>
+
+                    <div class="audio-preset-card" onclick="selectAudioPreset('generative-rain', this)">
+                        <span class="audio-preset-icon">🌧️</span>
+                        <div class="audio-preset-title">Gerimis Polim</div>
+                        <div class="audio-preset-desc">Deru Rintik Hujan & Gemuruh Redup</div>
+                    </div>
+
+                    <div class="audio-preset-card photo-upload-trigger" id="upload-audio-btn">
+                        <span class="audio-preset-icon">🎵</span>
+                        <div class="audio-preset-title">Unggah Musik</div>
+                        <div class="audio-preset-desc">Pilih file audio (.mp3, .wav) dari komputermu</div>
+                    </div>
+                </div>
+
+                <input type="file" id="user-audio-input" accept="audio/*" style="display: none;">
+
+                <div class="sound-controls-row">
+                    <button id="soundscape-toggle-btn" class="btn-primary" style="padding: 12px 32px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                        <span>Putar Lanskap Suara</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             EPILOGUE & INTERACTIVE NOTES
+             ========================================================================== -->
+        <section id="epilogue" class="content-section">
+            <div class="section-header">
+                <span class="section-kicker">Epilog & Jejak Ingatan</span>
+                <h2 class="section-title">Tinggalkan Jejak di Selatan</h2>
+                <p class="section-desc">
+                    Tuliskan satu dua kalimat tentang kenanganmu di Jakarta. Catatan ini akan disematkan di dinding memori.
+                </p>
+            </div>
+
+            <div class="epilogue-content">
+                <div class="note-input-container">
+                    <form id="epilogue-note-form">
+                        <textarea id="epilogue-note-text" placeholder="Tuliskan rasa, kenangan kedai kopi, atau rintik hujan di sini..." required></textarea>
+                        <div class="note-form-footer">
+                            <input type="text" id="epilogue-note-author" placeholder="Nama / Inisial (opsional)">
+                            <button type="submit" class="btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">
+                                📌 Sematkan Catatan
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div id="notes-wall" class="notes-wall">
+                    <div class="sticky-note" style="transform: rotate(-2deg);">
+                        <p class="note-quote">“Di Jakarta, hal yang paling mahal bukan secangkir kopi artisan, tapi teman bercerita yang tak buru-buru pulang.”</p>
+                        <span class="note-author">— Pengelana Blok M</span>
+                    </div>
+
+                    <div class="sticky-note" style="transform: rotate(3deg);">
+                        <p class="note-quote">“Hujan di Panglima Polim selalu punya aroma yang sama: rindu yang belum sempat terucap.”</p>
+                        <span class="note-author">— Senja Senopati</span>
+                    </div>
+
+                    <div class="sticky-note" style="transform: rotate(-1.5deg);">
+                        <p class="note-quote">“MRT malam hari adalah tempat terbaik memandangi lampu kota sambil memutar lagu favorit berulang kali.”</p>
+                        <span class="note-author">— Penumpang Terakhir</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================================================
+         FIXED FLOATING BOTTOM AUDIO DOCK
+         ========================================================================== -->
+    <div class="fixed-audio-dock">
+        <button id="dock-play-btn" class="dock-play-btn" title="Play/Pause Audio">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M8 5v14l11-7z"/>
+            </svg>
+            <span>Play</span>
+        </button>
+
+        <div class="dock-track-info">
+            <span id="audio-current-track-name" class="dock-track-title">Jakarta Twilight</span>
+            <span class="dock-track-sub">Ambience • 44.1kHz</span>
+        </div>
+
+        <div class="dock-visualizer">
+            <canvas id="dock-visualizer-canvas" width="60" height="24"></canvas>
+        </div>
+
+        <div class="dock-volume-wrap">
+            <button id="audio-mute-btn" class="mute-btn" title="Mute/Unmute">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>
+                </svg>
+            </button>
+            <input type="range" id="audio-volume-slider" class="volume-slider" min="0" max="1" step="0.05" value="0.75" title="Volume">
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         LIGHTBOX MODAL
+         ========================================================================== -->
+    <div id="photo-lightbox" class="modal-overlay">
+        <button id="lightbox-close" class="modal-close-btn" title="Tutup (Esc)">✕</button>
+        <button id="lightbox-prev" class="lightbox-nav-btn lightbox-prev" title="Sebelumnya (←)">‹</button>
+        <button id="lightbox-next" class="lightbox-nav-btn lightbox-next" title="Berikutnya (→)">›</button>
+
+        <div class="lightbox-content">
+            <div class="lightbox-img-wrap">
+                <img id="lightbox-image" src="" alt="Detail Potret">
+            </div>
+            <div class="lightbox-info">
+                <h3 id="lightbox-title" class="lightbox-title">Judul Foto</h3>
+                <p id="lightbox-caption" class="lightbox-caption">Keterangan foto</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         CUSTOM STANZA CREATOR MODAL
+         ========================================================================== -->
+    <div id="stanza-modal" class="modal-overlay">
+        <div class="modal-window">
+            <button id="close-stanza-modal" class="modal-close-btn">✕</button>
+            <h3 style="font-family: var(--font-heading); font-size: 1.6rem; color: var(--primary-glow); margin-bottom: 0.5rem;">
+                Tulis Bait Puisimu
+            </h3>
+            <p style="font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 1.5rem;">
+                Bait puisimu akan langsung disematkan ke dalam alur paralaks.
+            </p>
+
+            <form id="stanza-form">
+                <div class="form-group">
+                    <label>Judul Bait</label>
+                    <input type="text" id="stanza-title-input" placeholder="Contoh: Sudut Senopati yang Sunyi" required>
+                </div>
+                <div class="form-group">
+                    <label>Lokasi & Waktu</label>
+                    <input type="text" id="stanza-loc-input" placeholder="Contoh: Cipete • Tengah Malam">
+                </div>
+                <div class="form-group">
+                    <label>Larik-Larik Puisi (Pisahkan tiap baris dengan Enter)</label>
+                    <textarea id="stanza-text-input" rows="5" placeholder="Tuliskan bait puisimu di sini..." required></textarea>
+                </div>
+                <button type="submit" class="btn-primary" style="width: 100%; justify-content: center;">
+                    Sematkan ke Antologi
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         SITE FOOTER
+         ========================================================================== -->
+    <footer class="site-footer">
+        <div class="footer-brand">Somewhere in Jkt</div>
+        <p class="footer-quote">“Di antara riuh kota dan hembusan angin malam, kita selalu menemukan alasan untuk singgah sejenak.”</p>
+        <p class="footer-credits">Parallax Web Experience • Dirancang dengan Tipografi, Audio & Fotografi Sudut Jakarta.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="audio-engine.js"></script>
+    <script src="parallax.js"></script>
+    <script>
+        // Preset selector helper
+        function selectAudioPreset(mode, cardEl) {
+            document.querySelectorAll('.audio-preset-card').forEach(c => c.classList.remove('active'));
+            cardEl.classList.add('active');
+
+            if (window.ambientAudio) {
+                window.ambientAudio.setMode(mode);
+                const title = cardEl.querySelector('.audio-preset-title')?.textContent || 'Lanskap Suara';
+                const trackName = document.getElementById('audio-current-track-name');
+                if (trackName) trackName.textContent = title;
+            }
+        }
+    </script>
+</body>
+</html>
