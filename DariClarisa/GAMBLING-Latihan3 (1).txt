@@ -1,0 +1,67 @@
+ Judul Soal: Matriks Jackpot
+
+ Deskripsi Soal
+
+Pak Budi sedang mengikuti sebuah permainan tebak angka berbasis matriks. Ia diberikan sebuah matriks persegi berukuran N \times N.
+
+Matriks tersebut akan dianggap beruntung dan menghasilkan "JACKPOT!" jika dan hanya jika untuk setiap baris, nilai elemen diagonal utamanya (array[i][i]) lebih besar daripada jumlah (sum) seluruh elemen lainnya di baris yang sama. Jika ada satu saja baris yang tidak memenuhi syarat ini, maka permainan akan berakhir dengan kekalahan "Loss!".
+
+Bantulah Pak Budi menentukan apakah matriks tersebut berhasil mendapatkan JACKPOT atau tidak!
+
+ Format Input
+
+ Baris pertama berisi sebuah bilangan bulat N (1 <= N <= 100), yang menyatakan ukuran matriks N * N.
+ N baris berikutnya masing-masing berisi N buah bilangan bulat yang merepresentasikan elemen-elemen matriks tersebut.
+
+ Format Output
+
+ Cetak "JACKPOT!" (tanpa tanda kutip) jika matriks memenuhi syarat diagonal dominan pada setiap barisnya.
+ Cetak "Loss!" (tanpa tanda kutip) jika sebaliknya.
+
+---
+
+ Contoh 1 (Kondisi: JACKPOT!)
+
+ Sample Input
+
+text
+3
+10 2 3
+1  8 2
+4  3 12
+
+
+
+ Penjelasan Contoh 1
+
+ Baris 0: Diagonal = 10, elemen lain = 2 dan 3 (jumlah = 5). Karena 10 > 5, memenuhi syarat.
+ Baris 1: Diagonal = 8, elemen lain = 1 dan 2 (jumlah = 3). Karena 8 > 3, memenuhi syarat.
+ Baris 2: Diagonal = 12, elemen lain = 4 dan 3 (jumlah = 7). Karena 12 > 7, memenuhi syarat.
+Karena semua baris memenuhi syarat, outputnya adalah:
+
+ Sample Output
+
+
+JACKPOT!
+
+
+
+---
+
+ Contoh 2 (Kondisi: Loss!)
+
+ Sample Input
+2
+4 5
+1 6
+
+
+
+ Penjelasan Contoh 2
+
+ Baris 0: Diagonal = 4, elemen lain = 5 (jumlah = 5). Karena 4 tidak lebih besar dari 5 (4 <= 5), syarat gagal dan program langsung berhenti.
+
+ Sample Output
+
+Loss!
+

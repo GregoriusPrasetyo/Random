@@ -1,0 +1,55 @@
+Hollow Hourglass
+
+Lili ingin menggambar berbagai bentuk jam pasir, namun dia tidak ingin melakukannya dengan manual. Bantulah Lili untuk merancang sebuah program untuk menghasilkan gambar jam pasir yang bagus!
+
+Input
+- N adalah banyak kasus
+- a sebanyak N sebagai bentuk jam pasir
+
+
+SAMPLE INPUT
+5
+1
+2
+4
+5
+6
+
+SAMPLE OUTPUT
+5
+1
+ *
+2
+ * * *
+   *
+ * * *
+4
+ * * * * * * *
+   *       *
+     *   *
+       *
+     *   *
+   *       *
+ * * * * * * *
+5
+ * * * * * * * * *
+   *           *
+     *       *
+       *   *
+         *
+       *   *
+     *       *
+   *           *
+ * * * * * * * * *
+6
+ * * * * * * * * * * *
+   *               *
+     *           *
+       *       *
+         *   *
+           *
+         *   *
+       *       *
+     *           *
+   *               *
+ * * * * * * * * * * *

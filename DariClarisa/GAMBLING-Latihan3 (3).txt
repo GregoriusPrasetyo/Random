@@ -1,0 +1,29 @@
+TRADING
+sebuah perusahaan konsultan keuangan besar ingin tahu apakah sebuah saham stabil atau tidak. Sebagai seorang programmer handal, sudah menjadi tugasmu untuk merancang program yang bisa menyelesaikan masalah ini.
+
+input pertama adalah tc yaitu jumlah Harga yang dimiliki saham selama jangka Waktu tertentu. Jika terjadi kenaikan Harga tiba-tiba, atau penurunan Harga tiba-tiba maka saham akan dikategorikan sebagai "unstable" tetapi jika kenaikkan atau penurunan yang ada konsisten, maka saham akan dianggap "stable" dan layak untuk diinvestasikan
+
+INPUT
+tc integer 0 < tc < 100
+price sebanyak tc -100 < price[i] < 100
+
+SAMPLE INPUT 1
+7
+1 2 5 7 9 11 14
+
+SAMPLE OUTPUT
+Stable
+
+SAMPLE INPUT 2
+4
+1 2 3 -1
+
+SAMPLE OUTPUT
+Unstable
+
+
+SAMPLE INPUT 3
+5
+100 99 50 21 1
+SAMPLE OUTPUT
+Stable
