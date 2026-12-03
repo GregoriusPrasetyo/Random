@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whispers of the Wild - Quote Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-overlay"></div>
+    <div class="card">
+        <div class="card-header">
+            <span class="theme-tag">Wilderness & Freedom</span>
+        </div>
+        
+        <div class="quote-area">
+            <p class="quote-text" id="quoteText">"The clearest way into the Universe is through a forest wilderness."</p>
+            <p class="quote-author" id="quoteAuthor">— John Muir</p>
+        </div>
+
+        <div class="actions">
+            <div class="utility-btns">
+                <button id="audioBtn" class="action-btn" title="Listen to Quote">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    </svg>
+                </button>
+                <button id="copyBtn" class="action-btn" title="Copy Quote">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                </button>
+            </div>
+            
+            <button id="newQuoteBtn" class="btn-primary">
+                <span>Explore Another</span>
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        const quotes = [
+            {
+                text: "The clearest way into the Universe is through a forest wilderness.",
+                author: "John Muir"
+            },
+            {
+                text: "Wilderness is not a luxury but a necessity of the human spirit.",
+                author: "Edward Abbey"
+            },
+            {
+                text: "I go to nature to be soothed and healed, and to have my senses put in order.",
+                author: "John Burroughs"
+            },
+            {
+                text: "Look deep into nature, and then you will understand everything better.",
+                author: "Albert Einstein"
+            },
+            {
+                text: "Freedom lies in being bold.",
+                author: "Robert Frost"
+            },
+            {
+                text: "Adopt the pace of nature: her secret is patience.",
+                author: "Ralph Waldo Emerson"
+            },
+            {
+                text: "In all things of nature there is something of the marvelous.",
+                author: "Aristotle"
+            },
+            {
+                text: "To live is the rarest thing in the world. Most people exist, that is all.",
+                author: "Oscar Wilde"
+            },
+            {
+                text: "Live in the sunshine, swim the sea, drink the wild air.",
+                author: "Ralph Waldo Emerson"
+            },
+            {
+                text: "The poetry of the earth is never dead.",
+                author: "John Keats"
+            },
+            {
+                text: "Over every mountain height is peace.",
+                author: "Johann Wolfgang von Goethe"
+            },
+            {
+                text: "The earth has music for those who listen.",
+                author: "William Shakespeare"
+            },
+            {
+                text: "For what is wild cannot be tamed, and what is free cannot be chained.",
+                author: "Unknown"
+            },
+            {
+                text: "Some beautiful paths can't be discovered without getting lost.",
+                author: "Erol Ozan"
+            }
+        ];
+
+        const quoteText = document.getElementById('quoteText');
+        const quoteAuthor = document.getElementById('quoteAuthor');
+        const newQuoteBtn = document.getElementById('newQuoteBtn');
+        const audioBtn = document.getElementById('audioBtn');
+        const copyBtn = document.getElementById('copyBtn');
+
+        let currentQuote = quotes[0];
+        let synth = window.speechSynthesis;
+
+        function getRandomQuote() {
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * quotes.length);
+            } while (quotes[randomIndex].text === currentQuote.text);
+            
+            return quotes[randomIndex];
+        }
+
+        function displayNewQuote() {
+            // Fade out
+            quoteText.style.opacity = 0;
+            quoteAuthor.style.opacity = 0;
+            
+            setTimeout(() => {
+                currentQuote = getRandomQuote();
+                quoteText.textContent = `"${currentQuote.text}"`;
+                quoteAuthor.textContent = `— ${currentQuote.author}`;
+                
+                // Fade in
+                quoteText.style.opacity = 1;
+                quoteAuthor.style.opacity = 1;
+            }, 300);
+        }
+
+        function speakQuote() {
+            if (synth.speaking) {
+                synth.cancel();
+                audioBtn.classList.remove('speaking');
+                return;
+            }
+
+            const textToSpeak = `${currentQuote.text} by ${currentQuote.author}`;
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            
+            // Try to find a smooth, natural-sounding english voice
+            const voices = synth.getVoices();
+            const preferredVoice = voices.find(voice => 
+                voice.lang.includes('en') && (voice.name.includes('Google') || voice.name.includes('Natural'))
+            ) || voices.find(voice => voice.lang.includes('en'));
+
+            if (preferredVoice) {
+                utterance.voice = preferredVoice;
+            }
+            
+            utterance.pitch = 1.0;
+            utterance.rate = 0.9; // Slightly slower for a peaceful, poetic effect
+
+            utterance.onstart = () => {
+                audioBtn.classList.add('speaking');
+            };
+
+            utterance.onend = () => {
+                audioBtn.classList.remove('speaking');
+            };
+
+            utterance.onerror = () => {
+                audioBtn.classList.remove('speaking');
+            };
+
+            synth.speak(utterance);
+        }
+
+        function copyQuote() {
+            const formattedText = `"${currentQuote.text}" — ${currentQuote.author}`;
+            navigator.clipboard.writeText(formattedText).then(() => {
+                const originalSvg = copyBtn.innerHTML;
+                copyBtn.innerHTML = `
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="#84a98c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                `;
+                copyBtn.style.transform = 'scale(1.1)';
+                
+                setTimeout(() => {
+                    copyBtn.innerHTML = originalSvg;
+                    copyBtn.style.transform = 'scale(1)';
+                }, 1500);
+            });
+        }
+
+        newQuoteBtn.addEventListener('click', displayNewQuote);
+        audioBtn.addEventListener('click', speakQuote);
+        copyBtn.addEventListener('click', copyQuote);
+
+        // Preload voices
+        if (typeof speechSynthesis !== 'undefined' && speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = () => {};
+        }
+    </script>
+</body>
+</html>

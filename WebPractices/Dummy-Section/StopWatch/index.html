@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Stopwatch</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="stopwatch-card">
+            <h1>STOPWATCH</h1>
+            
+            <div class="display-container">
+                <div class="time-display" id="display">00:00:00<span class="ms">.00</span></div>
+            </div>
+
+            <div class="controls">
+                <button id="startPauseBtn" class="btn start">Start</button>
+                <button id="lapBtn" class="btn lap" disabled>Lap</button>
+                <button id="resetBtn" class="btn reset" disabled>Reset</button>
+            </div>
+
+            <div class="laps-container" id="lapsContainer">
+                <div class="laps-header">
+                    <span>Lap</span>
+                    <span>Lap Time</span>
+                    <span>Total Time</span>
+                </div>
+                <ul class="laps-list" id="lapsList">
+                    <!-- Lap items will be appended here dynamically -->
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let startTime = 0;
+        let elapsedTime = 0;
+        let timerInterval;
+        let isRunning = false;
+        let laps = [];
+
+        const display = document.getElementById('display');
+        const startPauseBtn = document.getElementById('startPauseBtn');
+        const lapBtn = document.getElementById('lapBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const lapsList = document.getElementById('lapsList');
+        const lapsContainer = document.getElementById('lapsContainer');
+
+        function formatTime(timeInMs) {
+            const hours = Math.floor(timeInMs / 3600000);
+            const minutes = Math.floor((timeInMs % 3600000) / 60000);
+            const seconds = Math.floor((timeInMs % 60000) / 1000);
+            const ms = Math.floor((timeInMs % 1000) / 10);
+
+            const pad = (num) => num.toString().padStart(2, '0');
+
+            return {
+                main: `${pad(hours)}:${pad(minutes)}:${pad(seconds)}`,
+                ms: `.${pad(ms)}`
+            };
+        }
+
+        function updateDisplay() {
+            const timeObj = formatTime(elapsedTime);
+            display.innerHTML = `${timeObj.main}<span class="ms">${timeObj.ms}</span>`;
+        }
+
+        function start() {
+            startTime = Date.now() - elapsedTime;
+            timerInterval = setInterval(() => {
+                elapsedTime = Date.now() - startTime;
+                updateDisplay();
+            }, 10);
+            isRunning = true;
+            startPauseBtn.textContent = 'Pause';
+            startPauseBtn.className = 'btn pause';
+            lapBtn.disabled = false;
+            resetBtn.disabled = false;
+        }
+
+        function pause() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            startPauseBtn.textContent = 'Resume';
+            startPauseBtn.className = 'btn resume';
+        }
+
+        function reset() {
+            clearInterval(timerInterval);
+            isRunning = false;
+            elapsedTime = 0;
+            laps = [];
+            updateDisplay();
+            
+            startPauseBtn.textContent = 'Start';
+            startPauseBtn.className = 'btn start';
+            lapBtn.disabled = true;
+            resetBtn.disabled = true;
+            
+            lapsList.innerHTML = '';
+            lapsContainer.classList.remove('has-laps');
+        }
+
+        function addLap() {
+            const currentTotal = elapsedTime;
+            const previousTotal = laps.length > 0 ? laps[laps.length - 1].total : 0;
+            const lapTime = currentTotal - previousTotal;
+
+            const lapData = {
+                lapNum: laps.length + 1,
+                lapTime: lapTime,
+                total: currentTotal
+            };
+
+            laps.push(lapData);
+
+            const formatLapTime = formatTime(lapData.lapTime);
+            const formatTotalTime = formatTime(lapData.total);
+
+            const li = document.createElement('li');
+            li.className = 'lap-item';
+            li.innerHTML = `
+                <span class="lap-num">#${lapData.lapNum}</span>
+                <span class="lap-val">${formatLapTime.main}${formatLapTime.ms}</span>
+                <span class="lap-total">${formatTotalTime.main}${formatTotalTime.ms}</span>
+            `;
+
+            lapsList.insertBefore(li, lapsList.firstChild);
+            lapsContainer.classList.add('has-laps');
+        }
+
+        startPauseBtn.addEventListener('click', () => {
+            if (isRunning) {
+                pause();
+            } else {
+                start();
+            }
+        });
+
+        lapBtn.addEventListener('click', addLap);
+        resetBtn.addEventListener('click', reset);
+    </script>
+</body>
+</html>
