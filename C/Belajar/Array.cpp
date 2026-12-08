@@ -2,12 +2,20 @@
 #include <string.h>
 
 int main(){
-    char a[11]="abcdefgijk";
+    // backward words
+    char a[11];
+    scanf("%[^\n]", a);getchar();
     int length = strlen(a);
-    //printf("%c\n", a[1]); display single character
-    for (int i=0; i < length;length--){ //looping for displaying string a[0]-a[10]
-        printf("%c\n", a[11]++);// start from a[0]
+    for (int i=length-1; i>=0;i--){
+        printf("%c", a[i]);
     }
-    return 0;
+    printf("\n\n\n");
 
+    //palindrome
+    char b[11];
+    int Lenght = strlen(b);
+    int j = Lenght-1;
+    
+    
+    return 0;
 }
