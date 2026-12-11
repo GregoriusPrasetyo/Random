@@ -3,19 +3,21 @@
 
 int main(){
     // backward words
-    char a[11];
-    scanf("%[^\n]", a);getchar();
-    int length = strlen(a);
-    for (int i=length-1; i>=0;i--){
+    char a[11]="Grego"; //outcome -> ogerG
+    //scanf("%[^\n]", a);getchar();
+    int len = strlen(a);
+    for(int i=len-1;i>=0;i--){
         printf("%c", a[i]);
-    }
-    printf("\n\n\n");
-
-    //palindrome
-    char b[11];
-    int Lenght = strlen(b);
-    int j = Lenght-1;
+    }printf("\n");
     
+    
+    /*
+        G r e g o
+        0 1 2 3 4
+
+        o g e r G
+        4 3 2 1 0
+    */
     
     return 0;
 }
